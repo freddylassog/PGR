@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro gastronómico del cantón Rumiñahui</title>
+<meta name="description" content="Registro del patrimonio gastronómico del cantón Rumiñahui, Valle de los Chillos. Treinta y siete preparaciones inventariadas en seis parroquias: ingredientes, portadores, procedencia del saber, coordenadas y sensibilidad al cambio.">
+<meta name="theme-color" content="#E9E2D4">
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2)format("woff2-variations");
+  font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geistmono.woff2)format("woff2-variations");
+  font-weight:100 900;font-display:swap}
+
+:root{
+  --bg:#E9E2D4; --s1:#F3EDE2; --s2:#DFD6C4; --s3:#D3C8B2;
+  --bone:#1B1A16; --dim:#6E6A5E; --faint:#9A968A;
+  --acc:#B0330F; --acc2:#C97A4A;
+  --line:#D6CDBA; --line2:#C2B7A0;
+  --d:Outfit,system-ui,sans-serif;
+  --m:"Geist Mono",ui-monospace,monospace;
+  --gut:clamp(20px,4.2vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--bone);font-family:var(--d);font-size:16.5px;
+  line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+main{overflow-x:hidden;width:100%;max-width:100%}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:1420px;margin:0 auto;padding:0 var(--gut)}
+.n{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--m);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+
+/* grano ambiental */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ============ NAV: pastilla flotante ============ */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:70;
+  display:flex;align-items:center;gap:6px;padding:7px 7px 7px 20px;border-radius:999px;
+  background:rgba(243,237,226,.82);backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(27,26,22,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 40px rgba(70,58,38,.18);
+  max-width:calc(100% - 28px)}
+.nav .brand{font-family:var(--m);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--bone);margin-right:14px;white-space:nowrap}
+.nav a{font-size:13.5px;padding:8px 13px;border-radius:999px;color:var(--dim);
+  transition:color .2s,background .2s;white-space:nowrap}
+.nav a:hover{color:var(--bone);background:rgba(27,26,22,.06)}
+.nav a.cta{background:var(--acc);color:#FCF7EF;font-weight:600}
+.nav a.cta:hover{background:#C93C15;color:#FCF7EF}
+@media(max-width:760px){.nav .hide{display:none}}
+
+/* ============ HERO: cinematic center ============ */
+.hero{position:relative;min-height:100dvh;display:grid;place-items:center;text-align:center;
+  overflow:hidden;isolation:isolate}
+.hero .bgimg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;
+  filter:grayscale(.55) contrast(.9) brightness(1.06)}
+.hero .wash{position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(118% 92% at 50% 44%,rgba(233,226,212,.72) 0%,rgba(233,226,212,.92) 46%,rgba(233,226,212,1) 86%)}
+.hero .n{padding-top:110px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.7rem,6.1vw,5.3rem);font-weight:700;letter-spacing:-.045em;
+  line-height:1.02;margin:22px auto 26px;max-width:19ch}
+.hero h1 .pill{display:inline-block;width:clamp(64px,9vw,124px);height:clamp(34px,4.6vw,62px);
+  border-radius:999px;background-size:cover;background-position:center;vertical-align:middle;
+  margin:0 .14em;transform:translateY(-.06em)}
+.hero h1 .hot{color:var(--acc)}
+.hero .sub{color:#4E4A40;font-size:clamp(1rem,1.5vw,1.18rem);max-width:52ch;margin:0 auto 34px}
+.duo{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;border-radius:999px;padding:14px 26px;font-size:14.5px;
+  font-weight:600;white-space:nowrap;transition:transform .18s,background .18s,border-color .18s}
+.b:active{transform:translateY(1px)}
+.b1{background:var(--bone);color:#F3EDE2}
+.b1:hover{background:#2B2921}
+.b2{border:1px solid var(--line2);color:var(--bone)}
+.b2:hover{border-color:var(--dim);background:rgba(27,26,22,.05)}
+
+/* ============ secciones ============ */
+section{position:relative;z-index:1}
+.pad{padding:clamp(96px,13vw,190px) 0}
+h2.big{font-size:clamp(2rem,4.4vw,3.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.04;
+  margin:0 0 20px;max-width:20ch}
+.lede{color:var(--dim);font-size:1.05rem;max-width:58ch;margin:0}
+
+/* ============ BENTO sin huecos (6 col, dense) ============ */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-flow:dense;gap:12px;
+  margin-top:56px}
+.cell{position:relative;overflow:hidden;border-radius:16px;background:var(--s1);
+  border:1px solid var(--line);min-height:206px;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:26px}
+.c1{grid-column:span 3;grid-row:span 2}
+.c2{grid-column:span 3}
+.c3{grid-column:span 3}
+.c4{grid-column:span 4}
+.c5{grid-column:span 2}
+.cell .ph{position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:transform .7s cubic-bezier(.2,.7,.3,1);filter:brightness(.72) contrast(1.05)}
+.cell:hover .ph{transform:scale(1.05)}
+.cell .sh{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(24,21,14,.9),rgba(24,21,14,.2) 62%,transparent)}
+.cell .z{position:relative}
+.cell h3{font-size:1.35rem;font-weight:600;letter-spacing:-.028em;margin:0 0 7px}
+.cell.onphoto h3,.cell.onphoto p{color:#F6F1E7}
+.cell p{margin:0;color:var(--dim);font-size:14.5px;max-width:46ch}
+.cell p.num{font-size:clamp(3rem,6vw,5rem);font-weight:700;letter-spacing:-.05em;
+  line-height:.9;margin:0 0 6px;color:var(--bone);max-width:none}
+.cell p.num.hot{color:var(--acc)}
+.c1{min-height:430px}
+
+/* ============ PIN SPLIT: riesgo alto ============ */
+.pinwrap{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(30px,5vw,84px);align-items:start}
+.pinL{position:relative}
+.pinL .inner{padding-top:clamp(60px,10vh,120px)}
+.rlist{display:flex;flex-direction:column;gap:14px}
+.ritem{position:relative;display:grid;grid-template-columns:118px 1fr;gap:20px;align-items:center;
+  border-top:1px solid var(--line2);padding-top:14px;text-align:left;width:100%}
+.ritem .im{width:118px;height:118px;border-radius:12px;overflow:hidden;background:var(--s2)}
+.ritem .im img{width:100%;height:100%;object-fit:cover;
+  transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.ritem:hover .im img{transform:scale(1.06)}
+.ritem .im.none{display:grid;place-items:center;font-family:var(--m);font-size:10px;
+  color:var(--faint);text-align:center;padding:10px}
+.ritem h3{font-size:clamp(1.25rem,2.4vw,1.85rem);font-weight:600;letter-spacing:-.03em;margin:0 0 4px}
+.ritem .who{font-family:var(--m);font-size:11px;letter-spacing:.09em;color:var(--acc)}
+
+/* ============ CARD STACK: territorio ============ */
+.stack{position:relative}
+.scard{position:sticky;top:0;min-height:100dvh;display:grid;place-items:center}
+.scard .box{width:100%;max-width:1180px;margin:0 auto;padding:clamp(24px,3vw,42px);
+  max-height:calc(100dvh - 46px);
+  border-radius:22px;border:1px solid var(--line2);background:var(--s1);
+  box-shadow:0 34px 80px -40px rgba(70,58,38,.4);display:grid;
+  grid-template-columns:1.08fr .92fr;gap:clamp(24px,3.4vw,52px);align-items:center}
+.scard .box .ph{aspect-ratio:4/3;max-height:52vh;border-radius:14px;background-size:cover;background-position:center;
+  filter:contrast(1.06)}
+.scard h3{font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:700;letter-spacing:-.045em;margin:12px 0 12px;
+  line-height:1}
+.scard .stat{display:flex;gap:26px;flex-wrap:wrap;margin:16px 0 18px}
+.scard .stat b{display:block;font-size:1.8rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.scard .stat b.hot{color:var(--acc)}
+.scard .stat span{font-family:var(--m);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim)}
+.coord{font-family:var(--m);font-size:11.5px;color:var(--dim);
+  border-top:1px solid var(--line2);padding-top:12px;line-height:1.85;margin:0}
+.coord a{color:var(--acc)}
+.locator{width:100%;max-width:250px;height:auto;display:block;margin-top:12px}
+
+/* ============ CARRUSEL de importancia ============ */
+.quotes{position:relative}
+.qtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;
+  scrollbar-width:none}
+.qtrack::-webkit-scrollbar{display:none}
+.q{flex:0 0 min(520px,84vw);scroll-snap-align:start;border-radius:18px;border:1px solid var(--line);
+  background:var(--s1);padding:30px;display:flex;flex-direction:column;gap:18px}
+.q p{margin:0;font-size:1.12rem;line-height:1.5;letter-spacing:-.015em}
+.q .by{display:flex;align-items:center;gap:13px;margin-top:auto}
+.q .by .av{width:46px;height:46px;border-radius:999px;background-size:cover;background-position:center;
+  flex:0 0 auto}
+.q .by em{font-style:normal;font-size:14px;font-weight:600}
+.q .by span{display:block;font-family:var(--m);font-size:10.5px;letter-spacing:.09em;color:var(--dim)}
+.qnav{display:flex;gap:9px;margin-top:22px}
+.qnav button{width:42px;height:42px;border-radius:999px;border:1px solid var(--line2);
+  display:grid;place-items:center;transition:.18s}
+.qnav button:hover{border-color:var(--bone);background:rgba(255,255,255,.05)}
+
+/* ============ REGISTRO ============ */
+.bar{position:sticky;top:0;z-index:40;background:rgba(233,226,212,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:46px}
+.bar .w{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{font-family:var(--m);font-size:11.5px;letter-spacing:.05em;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line2);color:var(--dim);transition:.16s;white-space:nowrap}
+.chip:hover{color:var(--bone);border-color:var(--dim)}
+.chip[aria-pressed=true]{background:var(--bone);border-color:var(--bone);color:#F3EDE2}
+.chip.rk[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#FCF7EF}
+.tally{margin-left:auto;font-family:var(--m);font-size:11.5px;color:var(--faint)}
+.grp{margin-bottom:72px}
+.grp .hd{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line2);
+  padding-bottom:12px;margin-bottom:20px}
+.grp h3{font-size:clamp(1.5rem,3.2vw,2.4rem);font-weight:700;letter-spacing:-.04em;margin:0}
+.grp .hd span{margin-left:auto;font-family:var(--m);font-size:11px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px}
+.t{position:relative;aspect-ratio:1/1;border-radius:13px;overflow:hidden;background:var(--s2);
+  text-align:left}
+.t .ph{position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:transform .7s cubic-bezier(.2,.7,.3,1);filter:saturate(.9)}
+.t:hover .ph{transform:scale(1.06)}
+.t .sh{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(24,21,14,.93) 6%,rgba(24,21,14,.28) 52%,transparent)}
+.t .z{position:absolute;left:0;right:0;bottom:0;padding:14px}
+.t h4{font-size:.96rem;font-weight:600;letter-spacing:-.02em;margin:0 0 4px;line-height:1.22;
+  color:#F6F1E7}
+.t .rk{font-family:var(--m);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:#CFC7B6;display:flex;align-items:center;gap:6px}
+.t .amb{position:absolute;top:11px;left:11px;font-family:var(--m);font-size:8.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--bone);padding:4px 8px;
+  border-radius:999px;background:rgba(8,9,10,.66);backdrop-filter:blur(6px)}
+.dt{flex:0 0 auto;width:6px;height:6px;min-width:6px;border-radius:999px;
+  background:var(--faint);align-self:center}
+.dt.a{background:var(--acc)} .dt.m{background:var(--acc2)}
+.t .ph.none{display:grid;place-items:center;font-family:var(--m);font-size:10px;color:var(--faint)}
+
+
+.sub2{font-size:clamp(1.25rem,2.3vw,1.75rem);font-weight:600;letter-spacing:-.03em;margin:0 0 16px}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.place{border:1px solid var(--line2);border-radius:14px;background:var(--s1);padding:20px}
+.place span{font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--acc)}
+.place h4{font-size:1.06rem;font-weight:600;letter-spacing:-.02em;margin:8px 0 6px}
+.place p{margin:0;font-size:14px;color:var(--dim)}
+.place em{font-style:normal;display:block;margin-top:9px;font-family:var(--m);font-size:10.5px;
+  letter-spacing:.06em;color:var(--faint)}
+.dirs{display:grid;gap:12px}
+.aviso{margin:22px 0 0;padding:16px 20px;border-left:3px solid var(--acc);background:var(--s1);
+  border-radius:0 12px 12px 0;font-size:14.5px;line-height:1.6;color:var(--dim);max-width:78ch}
+.dir{border:1px solid var(--line);border-radius:14px;background:var(--s1);overflow:hidden}
+.dir>summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;align-items:baseline;
+  gap:12px;font-weight:600;letter-spacing:-.02em}
+.dir>summary::-webkit-details-marker{display:none}
+.dir>summary::after{content:"+";margin-left:auto;font-family:var(--m);color:var(--dim)}
+.dir[open]>summary::after{content:"\2212"}
+.dir>summary span{font-family:var(--m);font-size:11px;letter-spacing:.06em;color:var(--dim);
+  font-weight:400}
+.dirbody{padding:0 20px 18px;display:grid;gap:16px}
+.sec h5{margin:0 0 8px;font-family:var(--m);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--acc)}
+.sec ul{margin:0;padding:0;list-style:none;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px}
+.sec li{border:1px solid var(--line2);border-radius:9px;padding:9px 12px;font-size:14px;
+  background:var(--bg)}
+.sec li em{font-style:normal;display:block;font-family:var(--m);font-size:10px;
+  letter-spacing:.05em;color:var(--dim);margin-top:2px}
+.cal{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--line2)}
+.cal li{display:grid;grid-template-columns:220px 1fr;gap:clamp(16px,3vw,44px);
+  padding:22px 0;border-bottom:1px solid var(--line)}
+.cal .when{font-family:var(--m);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--acc);padding-top:4px}
+.cal h4{margin:0 0 5px;font-size:1.25rem;font-weight:600;letter-spacing:-.028em}
+.cal p{margin:0;color:var(--dim);font-size:15px;max-width:62ch}
+.cal .who{display:block;margin-top:7px;font-family:var(--m);font-size:10.5px;
+  letter-spacing:.07em;color:var(--faint)}
+@media(max-width:760px){.cal li{grid-template-columns:1fr;gap:8px}}
+
+
+.bearers{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px 30px;
+  margin-top:40px}
+.bearer{border-top:2px solid var(--acc);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+.bearer h3{margin:0;font-size:1.35rem;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.bearer .rol{font-family:var(--m);font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--acc)}
+.bearer .meta{font-size:14px;color:var(--dim)}
+.bearer .meta b{font-weight:600;color:var(--bone)}
+.bearer .say{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--dim)}
+.bearer .learn{margin-top:auto;padding-top:12px;font-family:var(--m);font-size:10.5px;
+  letter-spacing:.06em;color:var(--faint)}
+
+
+.tabwrap{overflow-x:auto;margin-top:26px}
+table.coords{width:100%;border-collapse:collapse;min-width:640px}
+table.coords th{text-align:left;font-family:var(--m);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--dim);font-weight:400;padding:0 16px 12px 0;
+  border-bottom:1px solid var(--bone);white-space:nowrap}
+table.coords td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);font-size:15px;
+  vertical-align:middle}
+table.coords td.nm{font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+table.coords td.mn{font-family:var(--m);font-size:13px;color:var(--dim);white-space:nowrap}
+table.coords th.r,table.coords td.r{text-align:right;padding-right:0;font-weight:600}
+table.coords tbody tr:last-child td{border-bottom:1px solid var(--bone)}
+.nota{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--dim);max-width:74ch}
+.hint{display:none;margin:22px 0 0;font-family:var(--m);font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--acc)}
+@media(max-width:760px){.hint{display:block}.tabwrap{margin-top:12px}}
+
+/* ============ CIERRE ============ */
+.close{position:relative;text-align:center;border-top:1px solid var(--line2);
+  background:var(--s2);padding:clamp(110px,15vw,200px) 0}
+.close .n{position:relative}
+.close h2{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:700;letter-spacing:-.05em;line-height:1;
+  margin:0 auto 26px;max-width:17ch}
+.close p{color:var(--dim);max-width:50ch;margin:0 auto 36px}
+.foot{border-top:1px solid var(--line);padding:40px 0 60px;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;font-size:13.5px;color:var(--dim)}
+.foot b{display:block;color:var(--bone);font-weight:600;margin-bottom:5px}
+
+
+.close .w{max-width:1100px}
+.close h2{margin-bottom:14px}
+.close p{margin-bottom:38px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+.dlcard{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:18px;
+  background:var(--s1);border:1px solid var(--line2);transition:transform .2s,border-color .2s,
+  box-shadow .2s}
+.dlcard:hover{transform:translateY(-3px);border-color:var(--acc);
+  box-shadow:0 18px 40px -26px rgba(70,58,38,.55)}
+.dlcard .ext{font-family:var(--m);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--acc)}
+.dlcard h3{margin:0;font-size:1.35rem;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.dlcard p{margin:0;font-size:14.5px;line-height:1.55;color:var(--dim)}
+.dlcard .go{margin-top:auto;padding-top:14px;font-family:var(--m);font-size:11px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--bone)}
+@media(max-width:860px){.dl{grid-template-columns:1fr}}
+
+/* ============ FICHA ============ */
+.rec{position:fixed;inset:0;z-index:95;background:var(--bg);overflow-y:auto;display:none}
+.rec.on{display:block}
+.rec .top{position:sticky;top:0;background:rgba(233,226,212,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);z-index:3;padding:13px 0}
+.rec .top .w{display:flex;align-items:center;gap:16px}
+.rec .path{font-family:var(--m);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb{padding-top:clamp(30px,5vw,56px);padding-bottom:110px}
+.rh{display:grid;grid-template-columns:1fr .92fr;gap:clamp(26px,4vw,56px);align-items:start;
+  margin-bottom:clamp(32px,5vw,58px)}
+.rh h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:700;letter-spacing:-.045em;line-height:1.02;
+  margin:14px 0 16px}
+.rh .ld{color:var(--dim);font-size:1.05rem;margin:0 0 20px;max-width:46ch}
+.rh figure{margin:0;display:grid;gap:10px}
+.rh img{width:100%;border-radius:14px}
+.tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--m);font-size:11px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);
+  border-radius:999px;padding:7px 14px}
+.tag.a{color:var(--acc);border-color:rgba(176,51,15,.45)}
+dl.f{border-top:1px solid var(--line2);margin:0}
+.f .r{display:grid;grid-template-columns:222px 1fr;gap:clamp(14px,3vw,40px);padding:20px 0;
+  border-bottom:1px solid var(--line)}
+.f dt{font-family:var(--m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.f dd{margin:0}
+ul.p{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+ul.p li{border:1px solid var(--line2);border-radius:9px;padding:8px 12px;font-size:14px;background:var(--s1)}
+ul.p li em{font-style:normal;display:block;font-family:var(--m);font-size:10px;letter-spacing:.06em;
+  color:var(--dim);margin-top:2px}
+.flag{border:1px solid rgba(176,51,15,.4);background:rgba(176,51,15,.07);border-radius:12px;
+  padding:14px 17px;font-size:14px;margin-bottom:24px;color:#7C2A10}
+
+@media(max-width:1000px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .c1,.c2,.c3,.c4,.c5{grid-column:span 2;grid-row:auto}
+  .c1{min-height:300px}
+  .pinwrap{grid-template-columns:1fr;gap:34px}
+  .pinL .inner{padding-top:0}
+  .scard .box{grid-template-columns:1fr}
+  .scard{min-height:auto;position:relative;padding:14px 0}
+  .rh{grid-template-columns:1fr}
+  .f .r{grid-template-columns:1fr;gap:7px}
+}
+@media(max-width:560px){
+  .hero h1{font-size:2rem;max-width:100%;letter-spacing:-.038em}
+  .hero h1 .pill{width:56px;height:27px}
+  .hero .n{padding-top:96px}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .ritem{grid-template-columns:84px 1fr;gap:14px}
+  .ritem .im{width:84px;height:84px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav">
+  <span class="brand">Rumiñahui</span>
+  <a href="#platos">Platos</a>
+  <a href="#riesgo" class="hide">Sabores</a>
+  <a href="#portadores" class="hide">Portadores</a>
+  <a href="#mapa" class="hide">Mapa</a>
+  <a href="#calendario" class="hide">Calendario</a>
+  <a href="#descargas" class="hide">Descargas</a>
+  <a class="cta" href="folleto-patrimonio-ruminahui.pdf" download>Folleto</a>
+</nav>
+
+<header class="hero">
+  <div class="bgimg" id="heroBg"></div><div class="wash"></div>
+  <div class="n">
+    <p class="mono">Valle de los Chillos · Pichincha · Ecuador</p>
+    <h1>El sabor<span class="pill" id="pill"></span>no se <span class="hot">hereda solo</span></h1>
+    <p class="sub"><span id="hN">Treinta y siete</span> preparaciones inventariadas en las seis
+       parroquias del cantón Rumiñahui, <span id="hA">ocho</span> de ellas con alta sensibilidad
+       al cambio. Qué se cocina, quién lo sostiene y dónde.</p>
+    <div class="duo">
+      <a class="b b1" href="#platos">Ver los platos</a>
+      <a class="b b2" href="folleto-patrimonio-ruminahui.pdf" download>Descargar folleto</a>
+    </div>
+  </div>
+</header>
+
+<section class="pad"><div class="w">
+  <h2 class="big" data-rise>Rumiñahui y su matriz culinaria</h2>
+  <p class="lede" data-rise>Seis parroquias que comparten una misma base andina, el maíz, la papa
+     y el cerdo, y que sobre ella construyen especializaciones propias.</p>
+  <div class="bento">
+    <article class="cell c1 onphoto"><span class="ph" id="bp1"></span><span class="sh"></span>
+      <span class="z"><h3 id="b1n"></h3><p id="b1d"></p></span></article>
+    <article class="cell c2"><span class="z"><p class="num" id="bTot"></p>
+      <h3>preparaciones inventariadas</h3>
+      <p id="bTotD"></p></span></article>
+    <article class="cell c3 onphoto"><span class="ph" id="bp3"></span><span class="sh"></span>
+      <span class="z"><h3 id="b3n"></h3><p id="b3d"></p></span></article>
+    <article class="cell c4"><span class="z"><h3>El maíz como núcleo</h3>
+      <p>Se siembra en octubre combinando tres semillas de maíz con dos de fréjol, y se cosecha
+         entre mayo y julio. Cada estado del grano da su preparación: choclo con queso y habas,
+         humitas, colada de maíz tostado, mote y tortillas de tiesto. De ahí la declaratoria
+         «El maíz y sus manifestaciones del cantón Rumiñahui» como patrimonio cultural
+         inmaterial del Ecuador.</p></span></article>
+    <article class="cell c5"><span class="z"><p class="num hot" id="bAlt"></p>
+      <h3>con alta sensibilidad al cambio</h3></span></article>
+  </div>
+</div></section>
+
+<section class="pad" id="riesgo"><div class="w">
+  <div class="pinwrap">
+    <div class="pinL"><div class="inner">
+      <h2 class="big">Sabores por redescubrir</h2>
+      <p class="lede">Ocho preparaciones con sensibilidad alta al cambio. Varias dependen de
+         una sola persona que todavía sabe hacerlas.</p>
+    </div></div>
+    <div class="rlist" id="rlist"></div>
+  </div>
+</div></section>
+
+
+<section class="pad" id="portadores"><div class="w">
+  <h2 class="big" data-rise>Quiénes lo sostienen</h2>
+  <p class="lede" data-rise>El saber culinario del cantón se transmite dentro de la familia y de
+     forma oral. Las fichas registran nueve portadoras y portadores individuales; los seis que
+     constan con nombre, edad y oficio completos aparecen a continuación, con lo que cada uno
+     aportó al inventario.</p>
+  <div class="bearers" id="bearers"></div>
+  <p class="lede" data-rise style="margin-top:28px">Esa cadena familiar, que reprodujo el saber
+     durante generaciones, es hoy su punto más frágil: depende de una decisión individual y no
+     cuenta con ningún respaldo institucional.</p>
+</div></section>
+<section id="mapa">
+  <div class="w" style="padding-top:clamp(80px,10vw,150px)">
+    <h2 class="big" data-rise>Mapa gastronómico</h2>
+    <p class="lede" data-rise>Coordenadas tomadas de las propias fichas de inventario, en
+       UTM zona 17 sur, convertidas a latitud y longitud.</p>
+  </div>
+  <div class="stack" id="stack"></div>
+  <div class="w" style="padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(20px,4vw,44px)">
+    <h3 class="sub2" data-rise>Mercados y ferias</h3>
+    <div class="places" id="places"></div>
+
+    <h3 class="sub2" data-rise style="margin-top:clamp(48px,6vw,80px)">Coordenadas por parroquia</h3>
+    <p class="hint" data-rise>Desliza la tabla para ver las coordenadas UTM.</p>
+    <div class="tabwrap" data-rise>
+      <table class="coords">
+        <thead><tr><th>Parroquia</th><th>Latitud, longitud</th><th>UTM zona 17 sur</th>
+          <th class="r">Platos</th></tr></thead>
+        <tbody id="coords"></tbody>
+      </table>
+    </div>
+    <p class="nota" data-rise>La distancia entre San Pedro de Taboada y Rumipamba supera los
+       catorce kilómetros: el cantón cabe en un valle, pero sus cocinas no se parecen.</p>
+  </div>
+
+</section>
+
+
+
+
+<section class="pad" id="calendario"><div class="w">
+  <h2 class="big" data-rise>Calendario festivo-gastronómico</h2>
+  <p class="lede" data-rise>Las fechas en que el cantón cocina distinto. Solo se listan las
+     documentadas en las fichas y en el trabajo de campo.</p>
+  <ol class="cal" id="cal"></ol>
+</div></section>
+<section id="platos" style="padding-bottom:clamp(80px,10vw,140px)">
+  <div class="w" style="padding-top:clamp(80px,10vw,150px);padding-bottom:34px">
+    <h2 class="big" data-rise>Platos por parroquia</h2>
+    <p class="lede" data-rise>Cada ficha abre con su preparación, ingredientes y procedencia, herramientas, portadores del saber y nivel de sensibilidad al cambio.</p>
+  </div>
+  <div class="bar"><div class="w" id="filters"></div></div>
+  <div class="w" id="reg"></div>
+</section>
+
+<section class="close" id="descargas"><div class="w">
+  <h2>Llévate el registro</h2>
+  <p>Dos piezas para consultar sin conexión, imprimir o compartir.</p>
+  <div class="dl">
+    <a class="dlcard" href="folleto-patrimonio-ruminahui.pdf" download>
+      <span class="ext">PDF · 11 páginas</span>
+      <h3>Folleto del patrimonio gastronómico</h3>
+      <p>Las treinta y siete preparaciones con su fotografía y su nivel de sensibilidad, el ciclo del
+         maíz chillo, la procedencia de los insumos, el mapa, el calendario festivo y los
+         hallazgos de la investigación.</p>
+      <span class="go">Descargar folleto</span>
+    </a>
+    <a class="dlcard" href="parroquias-ruminahui.kml" download>
+      <span class="ext">KML · Google Earth</span>
+      <h3>Mapa de las seis parroquias</h3>
+      <p>Puntos georreferenciados con el listado de preparaciones de cada parroquia. Se abre
+         en Google Earth, en Google Maps o en cualquier visor de mapas.</p>
+      <span class="go">Descargar mapa</span>
+    </a>
+  </div>
+</div></section>
+
+<footer><div class="w foot">
+  <p><b>Registro gastronómico del cantón Rumiñahui</b>
+     Producto de difusión derivado del trabajo de titulación de Freddy Xavier Lasso Garzón,
+     Universidad Técnica Particular de Loja.</p>
+  <p><b>Fuente</b>
+     Fichas de inventario levantadas con el formato del Instituto Nacional de Patrimonio
+     Cultural, ámbito de gastronomía y usos vinculados a la naturaleza y el universo.</p>
+</div></footer>
+
+</main>
+
+<div class="rec" id="rec" role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="top"><div class="w">
+    <button class="b b2" id="close" style="padding:9px 18px;font-size:13px">Volver</button>
+    <span class="path" id="path"></span>
+  </div></div>
+  <div class="w rb" id="rbody"></div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="data.js"></script>
+<script src="extra.js"></script>
+<script>
+(function(){
+  var F=(window.FICHAS||[]).map(function(f){f.gastro=true;return f;});
+  var GEO=window.GEO||{};
+  var G=F.filter(function(f){return f.gastro;});
+  var ORD=['Sangolquí','San Rafael','San Pedro de Taboada','Cotogchoa','Rumipamba','Fajardo'];
+  var PARS=ORD.filter(function(p){return F.some(function(f){return f.parroquia===p;});});
+  var st={par:'todas',rk:'todos'};
+  function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var RG={Alta:'Sensibilidad alta',Media:'Sensibilidad media',Baja:'Sensibilidad baja'};
+  function rl(s){return RG[s]||'Sensibilidad sin registrar';}
+  function rc(s){return s==='Alta'?'a':s==='Media'?'m':'lo';}
+  function pic(f){return f.fotos&&f.fotos.length?f.fotos[0]:'';}
+  var shot=G.filter(pic);
+
+  var LET={30:'Treinta',31:'Treinta y una',32:'Treinta y dos',33:'Treinta y tres',
+    34:'Treinta y cuatro',35:'Treinta y cinco',36:'Treinta y seis',37:'Treinta y siete',
+    5:'cinco',6:'seis',7:'siete',8:'ocho',9:'nueve',10:'diez'};
+  function letra(n){return LET[n]||String(n);}
+
+  /* hero */
+  var star=G.filter(function(f){return /hornado sangolqui/i.test(f.nombre)&&pic(f);})[0]||shot[0];
+  if(star)document.getElementById('heroBg').style.backgroundImage='url("'+pic(star)+'")';
+  if(shot[6])document.getElementById('pill').style.backgroundImage='url("'+pic(shot[6])+'")';
+  var nAlta=G.filter(function(f){return f.sensibilidad==='Alta';}).length;
+  document.getElementById('hN').textContent=letra(G.length);
+  document.getElementById('hA').textContent=letra(nAlta);
+  document.getElementById('bTot').textContent=G.length;
+  document.getElementById('bAlt').textContent=nAlta;
+  document.getElementById('bTotD').textContent=
+    'Corresponden a las manifestaciones documentadas mediante las fichas de inventario '+
+    'de la investigación. El repertorio gastronómico identificado en el trabajo de campo '+
+    'es más amplio.';
+
+  /* bento */
+  function fill(idp,idn,idd,f){
+    if(!f)return;
+    document.getElementById(idp).style.backgroundImage='url("'+pic(f)+'")';
+    document.getElementById(idn).textContent=f.nombre;
+    document.getElementById(idd).textContent=f.parroquia+'. '+rl(f.sensibilidad)+'.';
+  }
+  function byName(n,par){var l=G.filter(function(f){return f.nombre===n&&pic(f);});
+    if(par){var m=l.filter(function(f){return f.parroquia===par;}); if(m.length) return m[0];}
+    return l[0];}
+  fill('bp1','b1n','b1d',byName('Hornado sangolquileño')||shot[1]);
+  fill('bp3','b3n','b3d',byName('Papas con cuy','Cotogchoa')||shot[4]);
+
+  /* riesgo alto */
+  var alta=G.filter(function(f){return f.sensibilidad==='Alta';});
+  document.getElementById('rlist').innerHTML=alta.map(function(f){
+    var im=pic(f)?'<span class="im"><img src="'+pic(f)+'" alt="Fotografía de '+E(f.nombre)+'" loading="lazy"></span>'
+                 :'<span class="im none">Sin fotografía</span>';
+    return '<button class="ritem" data-id="'+E(f.id)+'">'+im+
+      '<span><h3>'+E(f.nombre)+'</h3><span class="who">'+E(f.parroquia)+'</span></span></button>';
+  }).join('');
+
+  /* territorio: pila de tarjetas + localizador */
+  var pts=PARS.filter(function(p){return GEO[p];}).map(function(p){
+    return {p:p,lat:GEO[p].lat,lon:GEO[p].lon};});
+  var la=pts.map(function(x){return x.lat;}), lo=pts.map(function(x){return x.lon;});
+  var laMin=Math.min.apply(0,la),laMax=Math.max.apply(0,la),
+      loMin=Math.min.apply(0,lo),loMax=Math.max.apply(0,lo);
+  function loc(active){
+    var W=300,H=210,pad=26;
+    var s=pts.map(function(x){
+      var cx=pad+(x.lon-loMin)/((loMax-loMin)||1)*(W-2*pad);
+      var cy=pad+(laMax-x.lat)/((laMax-laMin)||1)*(H-2*pad);
+      var on=x.p===active;
+      return '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(on?7:3.5)+'" fill="'+
+        (on?'#B0330F':'#9A968A')+'"/>'+(on?'<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+
+        '" r="14" fill="none" stroke="#B0330F" stroke-opacity=".5"/>':'');
+    }).join('');
+    return '<svg class="locator" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Localizador de '+
+      E(active)+' dentro del cantón"><rect width="'+W+'" height="'+H+
+      '" rx="10" fill="#DFD6C4" stroke="#C2B7A0"/>'+s+'</svg>';
+  }
+  document.getElementById('stack').innerHTML=PARS.map(function(p){
+    var gs=F.filter(function(f){return f.parroquia===p;});
+    var ha=gs.filter(function(f){return f.sensibilidad==='Alta';}).length;
+    var np=0; gs.forEach(function(f){np+=(f.portadores||[]).length;});
+    var ph=gs.filter(pic)[0];
+    var g=GEO[p];
+    var co=g? 'UTM 17S · '+g.utm+'<br>'+g.lat+', '+g.lon+
+             ' · <a href="https://www.google.com/maps?q='+g.lat+','+g.lon+
+             '" target="_blank" rel="noopener">abrir en Google Maps</a>'
+           : 'Las fichas de esta parroquia no registran coordenadas.';
+    return '<div class="scard"><div class="box">'+
+      '<div><p class="mono">Parroquia</p><h3>'+E(p)+'</h3>'+
+      '<div class="stat"><div><b>'+gs.length+'</b><span>preparaciones</span></div>'+
+      '<div><b class="'+(ha?'hot':'')+'">'+ha+'</b><span>sensibilidad alta</span></div>'+
+      '<div><b>'+np+'</b><span>portadores</span></div></div>'+
+      '<p class="coord">'+co+'</p>'+loc(p)+'</div>'+
+      '<div><span class="ph" style="display:block;background-image:url(\''+(ph?pic(ph):'')+'\')"></span></div>'+
+      '</div></div>';
+  }).join('');
+
+
+
+  /* registro */
+  function chips(){
+    var h=document.getElementById('filters'),o='';
+    o+='<button class="chip" data-k="par" data-v="todas">Todas</button>';
+    PARS.forEach(function(p){o+='<button class="chip" data-k="par" data-v="'+E(p)+'">'+E(p)+'</button>';});
+    o+='<button class="chip rk" data-k="rk" data-v="Alta">Solo sensibilidad alta</button>';
+    o+='<span class="tally" id="tally"></span>';
+    h.innerHTML=o;
+    [].forEach.call(h.querySelectorAll('.chip'),function(b){
+      b.onclick=function(){var k=b.dataset.k,v=b.dataset.v;
+        st[k]=(k==='rk'&&st.rk===v)?'todos':v; sync(); draw();};
+    });
+  }
+  function sync(){[].forEach.call(document.querySelectorAll('.chip'),function(b){
+    b.setAttribute('aria-pressed',String(st[b.dataset.k]===b.dataset.v));});}
+  function draw(){
+    var L=F.filter(function(f){
+      if(st.par!=='todas'&&f.parroquia!==st.par)return false;
+      if(st.rk!=='todos'&&f.sensibilidad!==st.rk)return false;return true;});
+    document.getElementById('tally').textContent=L.length+(L.length===1?' ficha':' fichas');
+    var o='';
+    PARS.forEach(function(p){
+      var s=L.filter(function(f){return f.parroquia===p;});
+      if(!s.length)return;
+      o+='<section class="grp"><div class="hd"><h3>'+E(p)+'</h3><span>'+s.length+
+         (s.length===1?' ficha':' fichas')+'</span></div><div class="tiles">';
+      s.forEach(function(f){
+        var ph=pic(f)?'<span class="ph" style="background-image:url(\''+pic(f)+'\')"></span>'
+                     :'<span class="ph none">Sin fotografía</span>';
+        o+='<button class="t" data-id="'+E(f.id)+'">'+ph+'<span class="sh"></span>'+
+           '<span class="z">'+
+           '<h4>'+E(f.nombre)+'</h4><span class="rk"><span class="dt '+rc(f.sensibilidad)+'"></span>'+
+           E(rl(f.sensibilidad))+'</span></span></button>';
+      });
+      o+='</div></section>';
+    });
+    document.getElementById('reg').innerHTML=o||'<p class="lede">Ninguna ficha coincide.</p>';
+  }
+
+  /* ficha */
+  function row(k,v){return v?'<div class="r"><dt>'+k+'</dt><dd>'+v+'</dd></div>':'';}
+  function pl(a){return (a||[]).length?'<ul class="p">'+a.map(function(x){
+    var m=[x.tipo,x.procedencia].filter(Boolean).join(' · ');
+    return '<li>'+E(x.nombre)+(m?'<em>'+E(m)+'</em>':'')+'</li>';}).join('')+'</ul>':'';}
+  function open(id){
+    var f=F.filter(function(x){return x.id===id;})[0]; if(!f)return shut();
+    document.getElementById('path').textContent=f.parroquia+' · '+f.ambito;
+    var figs=(f.fotos||[]).map(function(s){
+      return '<img src="'+s+'" alt="Fotografía de '+E(f.nombre)+'" loading="lazy">';}).join('')
+      ||'<span class="tag">Sin fotografía en el archivo original</span>';
+    var po=(f.portadores||[]).length?'<ul class="p">'+f.portadores.map(function(x){
+      return '<li>'+E(x.datos)+'<em>'+E(x.tipo)+'</em></li>';}).join('')+'</ul>':'';
+    var g=f.geo;
+    document.getElementById('rbody').innerHTML=
+      (f.por_confirmar?'<p class="flag">El nombre de esta ficha se reconstruyó desde su propia '+
+        'descripción, porque el campo del formulario quedó vacío. Conviene confirmarlo.</p>':'')+
+      '<div class="rh"><div><p class="mono">'+E(f.ambito)+'</p><h2 id="rt">'+E(f.nombre)+'</h2>'+
+      (f.resumen?'<p class="ld">'+E(f.resumen)+'</p>':'')+
+      '<span class="tag '+(f.sensibilidad==='Alta'?'a':'')+'">'+E(rl(f.sensibilidad))+'</span>'+
+      '</div><figure>'+figs+'</figure></div><dl class="f">'+
+      row('Preparación',E(f.preparacion))+
+      row('Ingredientes',pl(f.elementos))+
+      row('Herramientas',pl(f.herramientas))+
+      row('Portadores',po)+
+      row('Procedencia del saber',E(f.procedencia_saber))+
+      row('Transmisión',[f.transmision_saber,f.transmision_detalle].filter(Boolean).map(E).join('. '))+
+      row('Importancia para la comunidad',E(f.importancia))+
+      row('Sensibilidad al cambio',[f.sensibilidad,f.sensibilidad_detalle].filter(Boolean).map(E).join('. '))+
+      row('Alcance',E(f.alcance))+
+      row('Ubicación', g?E(g.utm)+' · UTM 17S<br>'+g.lat+', '+g.lon+
+        ' · <a style="color:var(--acc)" href="https://www.google.com/maps?q='+g.lat+','+g.lon+
+        '" target="_blank" rel="noopener">abrir en Google Maps</a>':'')+
+      '</dl>';
+    var r=document.getElementById('rec'); r.classList.add('on'); r.scrollTop=0;
+    document.body.style.overflow='hidden'; document.getElementById('close').focus();
+  }
+  function shut(){document.getElementById('rec').classList.remove('on');document.body.style.overflow='';}
+  document.getElementById('close').onclick=function(){history.back();};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&document.getElementById('rec').classList.contains('on'))history.back();});
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-id]'); if(t)location.hash='f/'+t.dataset.id;});
+  function route(){var h=location.hash.replace(/^#/,'');
+    if(h.indexOf('f/')===0)open(h.slice(2)); else shut();}
+  window.addEventListener('hashchange',route);
+
+
+
+  /* portadores de saberes */
+  var PO=window.PORTADORES||[];
+  var host=document.getElementById('bearers');
+  if(host) host.innerHTML=PO.map(function(x){
+    return '<article class="bearer">'+
+      '<span class="rol">'+E(x.p)+'</span>'+
+      '<h3>'+E(x.n)+'</h3>'+
+      '<span class="meta"><b>'+E(x.e)+' · '+E(x.r)+'</b></span>'+
+      '<p class="say">'+E(x.t)+'</p>'+
+      '<span class="learn">Aprendió: '+E(x.a)+'</span></article>';
+  }).join('');
+
+  /* mercados y ferias */
+  var LU=window.LUGARES||[];
+  document.getElementById('places').innerHTML=LU.map(function(l){
+    return '<article class="place"><span>'+E(l.tipo)+'</span><h4>'+E(l.nombre)+'</h4>'+
+      '<p>'+E(l.nota)+'</p><em>'+E(l.parroquia)+'</em></article>';
+  }).join('');
+
+
+  /* coordenadas por parroquia */
+  var tb=document.getElementById('coords');
+  if(tb) tb.innerHTML=PARS.map(function(p){
+    var g=GEO[p]; if(!g) return '';
+    var n=F.filter(function(f){return f.parroquia===p;}).length;
+    return '<tr><td class="nm">'+E(p)+'</td>'+
+      '<td class="mn">'+g.lat.toFixed(5)+', '+g.lon.toFixed(5)+'</td>'+
+      '<td class="mn">'+E(g.utm)+'</td>'+
+      '<td class="r">'+n+'</td></tr>';
+  }).join('');
+
+  /* calendario */
+  var CA=window.CALENDARIO||[];
+  document.getElementById('cal').innerHTML=CA.map(function(c){
+    return '<li><span class="when">'+E(c.mes)+'</span><div><h4>'+E(c.titulo)+'</h4>'+
+      '<p>'+E(c.texto)+'</p><span class="who">'+E(c.parroquia)+'</span></div></li>';
+  }).join('');
+
+  chips(); sync(); draw(); route();
+
+  /* ---------------- GSAP ---------------- */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.gsap&&window.ScrollTrigger&&!reduce){
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.hero .n > *',{y:26,opacity:0,duration:.9,stagger:.09,ease:'power3.out',delay:.15});
+
+    gsap.utils.toArray('[data-rise]').forEach(function(el){
+      gsap.from(el,{y:26,opacity:0,duration:.8,ease:'power3.out',
+        scrollTrigger:{trigger:el,start:'top 88%'}});
+    });
+
+    /* imagenes que crecen al entrar: jerarquia de lectura */
+    gsap.utils.toArray('.cell .ph, .t .ph').forEach(function(el){
+      gsap.fromTo(el,{scale:1.14},{scale:1,ease:'none',
+        scrollTrigger:{trigger:el,start:'top bottom',end:'top 42%',scrub:true}});
+    });
+
+    /* 1. PIN SPLIT: el titulo queda fijo mientras la lista de riesgo sube */
+    if(window.innerWidth>1000){
+      ScrollTrigger.create({trigger:'#riesgo .pinwrap',start:'top 96px',
+        end:'bottom bottom',pin:'#riesgo .pinL',pinSpacing:false});
+      gsap.from('.ritem',{y:34,opacity:0,duration:.7,stagger:.08,ease:'power3.out',
+        scrollTrigger:{trigger:'.rlist',start:'top 82%'}});
+    }
+
+    /* 2. CARD STACKING: las parroquias se apilan y la anterior se hunde */
+    var cards=gsap.utils.toArray('.scard');
+    if(window.innerWidth>1000){
+      cards.forEach(function(c,i){
+        if(i===cards.length-1)return;
+        ScrollTrigger.create({trigger:c,start:'top top',endTrigger:cards[cards.length-1],
+          end:'top top',pin:true,pinSpacing:false});
+        gsap.to(c.querySelector('.box'),{scale:.93,opacity:.4,ease:'none',
+          scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top top',scrub:true}});
+      });
+    }
+    ScrollTrigger.refresh();
+  }else{
+    [].forEach.call(document.querySelectorAll('[data-rise]'),function(e){e.style.opacity=1;});
+  }
+})();
+</script>
+</body>
+</html>

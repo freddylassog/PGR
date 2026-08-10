@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+  <name>Patrimonio gastronomico del canton Ruminahui</name>
+  <description>Puntos de referencia de las seis parroquias. Las coordenadas de cinco parroquias proceden de sus fichas de inventario INPC; la de Fajardo fue aportada por el autor.</description>
+  <Placemark>
+    <name>Sangolquí</name>
+    <description><![CDATA[2 preparaciones inventariadas.<br/>Hornado sangolquileño; Papas con cuy<br/><br/>UTM 17S: 783652.085 E / 9963457.453 N]]></description>
+    <Point><coordinates>-78.45169,-0.33028,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+    <name>San Rafael</name>
+    <description><![CDATA[12 preparaciones inventariadas.<br/>Caldo de Gallina; Caldo de pata; Chicha de Jora; Chicharrón; Fritada; Hornado; Hornado de San Rafael; Llapingacho; Locro con queso; Menudo; Papas con cuero; Yaguarlocro<br/><br/>UTM 17S: 783438.479 E / 9963040.456 N]]></description>
+    <Point><coordinates>-78.45361,-0.33405,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+    <name>San Pedro de Taboada</name>
+    <description><![CDATA[1 preparaciones inventariadas.<br/>Aji de cuy<br/><br/>UTM 17S: 781891.762 E / 9964073.478 N]]></description>
+    <Point><coordinates>-78.4675,-0.32472,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+    <name>Cotogchoa</name>
+    <description><![CDATA[12 preparaciones inventariadas.<br/>Caldo de Gallina; Callampas; Champús; Champús de mote; Chawarmishki; Chicha de jora; Colada de mortiño y mora; Elaboración de la jora; Gallina asada con papas y habas; Katsos con tostado; Papas con cuy; Sango<br/><br/>UTM 17S: 782932.36 E / 9957835.92 N]]></description>
+    <Point><coordinates>-78.45814,-0.38109,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+    <name>Rumipamba</name>
+    <description><![CDATA[5 preparaciones inventariadas.<br/>Caldo de guagrasinga; Fritada; Hornado tradicional; Los cuyes de Selva Alegre; Yahuarlocro<br/><br/>UTM 17S: 787549.61 E / 9950272.37 N]]></description>
+    <Point><coordinates>-78.41667,-0.44944,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+    <name>Fajardo</name>
+    <description><![CDATA[5 preparaciones inventariadas.<br/>Caldo de pata; Maito de tilapia en Atzera; Menudo; Morcilla dulce; Tortillas de caucara<br/><br/>UTM 17S: 784710.961 E / 9962675.863 N]]></description>
+    <Point><coordinates>-78.44219,-0.33734,0</coordinates></Point>
+  </Placemark>
+</Document></kml>
